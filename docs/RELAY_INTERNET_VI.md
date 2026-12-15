@@ -135,6 +135,11 @@ crocquic MA_NHAN
 Lưu ý `--remember` lưu mật khẩu relay trong profile người dùng, không lưu mã nhận
 tự sinh hoặc khóa phiên. Giữ profile đó ở tài khoản Windows/Linux/macOS của bạn.
 
+## Chạy bằng Docker
+
+Thay cho systemd ở mục 1, có thể chạy relay trong container:
+`sh deploy/docker-relay.sh`. Xem [RELAY_DOCKER_VI.md](RELAY_DOCKER_VI.md).
+
 ## Chạy nhanh không cài service
 
 Nếu chỉ thử tạm trong một terminal server:

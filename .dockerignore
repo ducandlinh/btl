@@ -10,3 +10,6 @@ crocquic.exe
 *.validation.json
 **/__pycache__
 **/*.pyc
+croc-relay
+crocquic-linux
+.env

@@ -1,8 +1,27 @@
+# crocquic QUIC relay with Docker Compose.
+# First run:  sh deploy/docker-relay.sh   (creates .env with a random CROC_PASS)
+# Or:         cp .env.example .env, set CROC_PASS, then: docker compose up -d --build
 services:
   relay:
     build: .
+    image: crocquic-relay:latest
+    container_name: crocquic-relay
     ports:
-      - "9009:9009/udp"
+      - "${CROC_PORT:-9009}:${CROC_PORT:-9009}/udp"
     environment:
-      CROC_PASS: ${CROC_PASS:-pass123}
+      CROC_PORT: ${CROC_PORT:-9009}
+      CROC_PASS: ${CROC_PASS:?Set CROC_PASS in .env (run deploy/docker-relay.sh to generate one)}
     restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/lib/crocquic:uid=1000,gid=1000,mode=0700
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
